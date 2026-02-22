@@ -9,5 +9,6 @@ import java.util.List;
 
 @Repository
 public interface TaskRepository extends JpaRepository<Task, Long> {
+    long countByStatus(TaskStatus status);
     List<Task> findByStatus(TaskStatus status);
 }

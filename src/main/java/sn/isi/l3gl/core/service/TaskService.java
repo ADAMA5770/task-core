@@ -32,4 +32,8 @@ public class TaskService {
         task.setStatus(newStatus);
         return taskRepository.save(task);
     }
+
+    public long countCompletedTasks() {
+        return taskRepository.countByStatus(TaskStatus.DONE);
+    }
 }
