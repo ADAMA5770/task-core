@@ -6,6 +6,8 @@ import sn.isi.l3gl.core.entity.Task;
 import sn.isi.l3gl.core.enums.TaskStatus;
 import sn.isi.l3gl.core.repository.TaskRepository;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class TaskService {
@@ -19,5 +21,9 @@ public class TaskService {
                 .status(TaskStatus.TODO)
                 .build();
         return taskRepository.save(task);
+    }
+
+    public List<Task> listTasks() {
+        return taskRepository.findAll();
     }
 }
