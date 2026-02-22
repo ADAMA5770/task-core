@@ -1,0 +1,23 @@
+package sn.isi.l3gl.core.service;
+
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import sn.isi.l3gl.core.entity.Task;
+import sn.isi.l3gl.core.enums.TaskStatus;
+import sn.isi.l3gl.core.repository.TaskRepository;
+
+@Service
+@RequiredArgsConstructor
+public class TaskService {
+
+    private final TaskRepository taskRepository;
+
+    public Task createTask(String title, String description) {
+        Task task = Task.builder()
+                .title(title)
+                .description(description)
+                .status(TaskStatus.TODO)
+                .build();
+        return taskRepository.save(task);
+    }
+}
